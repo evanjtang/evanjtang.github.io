@@ -346,7 +346,8 @@
     }
 
     @keyframes shimmer {
-      to { background-position: 200% center; }
+      /* Keep the moving gradient under the text for the entire animation. */
+      to { background-position: 100% center; }
     }
 
     .type-line {
@@ -1449,9 +1450,24 @@
       .portrait-card { transition: none; }
     }
 
-    /* Hero name: explicit glyph clipping prevents a full-width gradient rectangle. */
+    /* Hero name: keep it visible and give descenders (like the g in Tang) room. */
+    .hero > .reveal {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .hero h1 {
+      line-height: 1.1;
+      overflow: visible;
+    }
+
     h1 .name-gradient {
       display: inline-block;
+      line-height: 1.1;
+      padding-bottom: 0.1em;
+      margin-bottom: -0.1em;
+      overflow: visible;
       -webkit-background-clip: text !important;
       background-clip: text !important;
       -webkit-text-fill-color: transparent;
