@@ -1,393 +1,97 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Evan Tang — Finance, Writing &amp; Systems</title>
-  <meta name="description" content="Evan Tang — Finance student at Bucknell University, editor at AI Advances, and author of From Blade to Brain." />
-  <style>
-    :root {
-      --bg: #fafaf8;
-      --surface: #ffffff;
-      --ink: #161615;
-      --muted: #5c5b57;
-      --line: #e5e3dc;
-      --accent: #1d4ed8;
-      --max: 960px;
+<style>
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .profile-photo {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+  }
+
+  @media (max-width: 768px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+    .profile-photo {
+      width: 160px;
+      height: 160px;
     }
+  }
+</style>
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:hover { color: var(--accent); }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(250, 250, 248, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-wrap {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 0.98rem;
-      letter-spacing: -0.01em;
-    }
-
-    nav {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    nav a { font-weight: 500; }
-
-    main {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 56px 20px 80px;
-    }
-
-    .eyebrow {
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin: 0 0 18px;
-      max-width: 18ch;
-    }
-
-    .lead {
-      font-size: 1.08rem;
-      color: var(--muted);
-      max-width: 62ch;
-      margin: 0 0 26px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 40px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-      transform: translateY(-1px);
-    }
-
-    .btn.primary {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
-
-    .btn.primary:hover {
-      background: #2c2c2a;
-      color: #ffffff;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      padding: 20px 0 44px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 16px 18px;
-    }
-
-    .stat-num {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    section {
-      padding: 46px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    section:last-of-type { border-bottom: none; }
-
-    h2 {
-      font-size: 1.45rem;
-      letter-spacing: -0.02em;
-      margin: 0 0 8px;
-    }
-
-    .section-note {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin: 0 0 24px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-tag {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-
-    .card h3 {
-      margin: 4px 0 6px;
-      font-size: 1.08rem;
-      letter-spacing: -0.01em;
-    }
-
-    .card p {
-      margin: 0;
-      font-size: 0.93rem;
-      color: var(--muted);
-    }
-
-    .card-link {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .list {
-      display: grid;
-      gap: 16px;
-    }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .row-title {
-      font-weight: 650;
-      font-size: 1rem;
-    }
-
-    .row-sub {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 2px;
-    }
-
-    .row-date {
-      color: var(--muted);
-      font-size: 0.86rem;
-      white-space: nowrap;
-    }
-
-    .focus-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
-
-    .focus-item h3 {
-      margin: 0 0 4px;
-      font-size: 0.98rem;
-    }
-
-    .focus-item p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    footer {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 24px 20px 48px;
-      border-top: 1px solid var(--line);
-      font-size: 0.88rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="#top">Evan Tang</a>
-      <nav aria-label="Primary">
-        <a href="#top">Home</a>
-        <a href="#writing">Writing</a>
-        <a href="#leadership">Leadership</a>
-        <a href="#about">About</a>
-        <a href="#resume">Resume</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="top">
-    <div class="eyebrow">Bucknell University &middot; Class of 2030 &middot; Mechanicsburg, PA</div>
+<!-- Hero section with your photo -->
+<section class="hero-grid">
+  <div>
+    <p>Bucknell University · Class of 2030 · Mechanicsburg, PA</p>
     <h1>Finance, writing, and competitive sport.</h1>
-    <p class="lead">
+    <p>
       I'm Evan Tang, a Finance major at Bucknell University's Freeman College of Management.
       I edit AI submissions for <em>AI Advances</em> on Medium, write about how technology shapes
       human performance, and authored <em>From Blade to Brain</em>.
     </p>
-
-    <div class="actions">
-      <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">View Resume PDF</a>
-      <a class="btn" href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://medium.com" target="_blank" rel="noopener">Medium</a>
-      <a class="btn" href="mailto:ejt012@bucknell.edu">Email</a>
+    <div class="cta-links">
+      <a href="resume.pdf" target="_blank" rel="noopener noreferrer">View Resume PDF</a>
+      <a href="https://www.linkedin.com/in/evanjtang/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://medium.com/@evanjtang" target="_blank" rel="noopener noreferrer">Medium</a>
+      <a href="mailto:ejt012@bucknell.edu">Email</a>
     </div>
+  </div>
 
-    <div class="stats" aria-label="Highlights">
-      <div class="stat">
-        <div class="stat-num">3.92 / 4.00</div>
-        <div class="stat-label">Cumulative GPA, B.S.B.A. in Finance</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">#5 Amazon</div>
-        <div class="stat-label">Peak Table Tennis rank (#200 Psychology)</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">664 Followers</div>
-        <div class="stat-label">Medium audience &amp; 1K+ likes on debut essay</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">40+ Members</div>
-        <div class="stat-label">Co-founded Thrive2Gethr local food chapter</div>
-      </div>
-    </div>
+  <img
+    src="evjt.png"
+    alt="Portrait of Evan Tang in a dark suit and tie"
+    class="profile-photo"
+  />
+</section>
 
-    <section id="writing">
-      <h2>Ideas put on paper</h2>
-      <p class="section-note">Published book, editorial work, and essays on AI and competitive table tennis.</p>
-      <div class="grid">
-        <article class="card">
-          <div>
-            <div class="card-tag">Book &middot; 2025</div>
-            <h3>From Blade to Brain</h3>
-            <p>
-              <em>The Modern Table Tennis Intelligence</em> — explores table tennis as science,
-              psychology lab, and art. Peaked at #5 in Table Tennis and #200 in Psychology on Amazon.
-            </p>
-          </div>
-          <a class="card-link" href="https://medium.com" target="_blank" rel="noopener">Featured on Medium &rarr;</a>
-        </article>
+<!-- Stats row -->
+<section class="stats">
+  <div><strong>3.92 / 4.00</strong> Cumulative GPA, B.S.B.A. in Finance</div>
+  <div><strong>#5 Amazon</strong> Peak Table Tennis rank (#200 Psychology)</div>
+  <div><strong>700 Followers</strong> Medium audience &amp; 1K+ likes on debut essay</div>
+  <div><strong>40+ Members</strong> Co-founded Thrive2Gethr local food chapter</div>
+</section>
 
-        <article class="card">
-          <div>
-            <div class="card-tag">Essay &middot; AI Advances</div>
-            <h3>Advances of AI in Table Tennis Training</h3>
-            <p>
-              Published November 28, 2025 in <em>AI Advances</em>, examining how AI training tools
-              are changing preparation at the top of the sport. Over 1,000 likes.
-            </p>
-          </div>
-          <a class="card-link" href="https://medium.com" target="_blank" rel="noopener">Read on Medium &rarr;</a>
-        </article>
+<!-- Ideas put on paper -->
+<section>
+  <h2>Ideas put on paper</h2>
+  <p>Published book, editorial work, and essays on AI and competitive table tennis.</p>
 
-        <article class="card">
-          <div>
-            <div class="card-tag">Editorial &middot; Jun 2023 – Present</div>
-            <h3>Editor, AI Advances</h3>
-            <p>
-              Evaluate incoming article submissions for the <em>AI Advances</em> publication on
-              Medium to maintain high-quality editorial standards.
-            </p>
-          </div>
-          <a class="card-link" href="https://medium.com" target="_blank" rel="noopener">Visit Publication Profile &rarr;</a>
-        </article>
-      </div>
-    </section>
+  <article>
+    <p>Book · 2025</p>
+    <h3>From Blade to Brain</h3>
+    <p>
+      <em>The Modern Table Tennis Intelligence</em> — explores table tennis as science,
+      psychology lab, and art. Peaked at #5 in Table Tennis and #200 in Psychology on Amazon.
+    </p>
+    <a href="https://medium.com/@evanjtang/books" target="_blank" rel="noopener noreferrer">Featured on Medium →</a>
+  </article>
 
-    <section id="leadership">
-      <h2>Where the work traveled</h2>
-      <p class="section-note">Campus organizations, community initiatives, and endurance sports.</p>
-      <div class="list">
-        <div class="row">
-          <div>
+  <article>
+    <p>Essay · AI Advances</p>
+    <h3>Advances of AI in Table Tennis Training</h3>
+    <p>
+      Published November 28, 2025 in <em>AI Advances</em>, examining how AI training tools
+      are changing preparation at the top of the sport. Over 1,000 likes.
+    </p>
+    <a href="https://ai.gopubby.com/advances-of-ai-in-table-tennis-training-bc2b44657544" target="_blank" rel="noopener noreferrer">Read on Medium →</a>
+  </article>
+
+  <article>
+    <p>Editorial · Jun 2023 – Present</p>
+    <h3>Editor, AI Advances</h3>
+    <p>
+      Evaluate incoming article submissions for the <em>AI Advances</em> publication on
+      Medium to maintain high-quality editorial standards.
+    </p>
+    <a href="https://ai.gopubby.com/about" target="_blank" rel="noopener noreferrer">Visit Publication Profile →</a>
+  </article>
+</section>
