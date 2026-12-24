@@ -1984,6 +1984,7 @@
     // Blend the near-white background of the local Bucknell logo into the page.
     // This is done on a canvas so the original bucknell.png file stays untouched.
     function blendBucknellLogoBackgrounds() {
+      const faviconLinks = document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]');
       document.querySelectorAll(".nav-logo, .bucknell-pill img, .bucknell-crest").forEach((img) => {
         const processLogo = () => {
           if (img.dataset.backgroundBlended === "true" || !img.naturalWidth || !img.naturalHeight) return;
@@ -2049,7 +2050,18 @@
             }
 
             context.putImageData(image, 0, 0);
-            img.src = canvas.toDataURL("image/png");
+            const transparentLogoUrl = canvas.toDataURL("image/png");
+            img.src = transparentLogoUrl;
+
+            // Use the same processed, transparent logo for the browser tab icon.
+            // The original bucknell.png stays untouched in the GitHub repository.
+            if (img.classList.contains("nav-logo")) {
+              faviconLinks.forEach((link) => {
+                link.href = transparentLogoUrl;
+                link.type = "image/png";
+              });
+            }
+
             img.dataset.backgroundBlended = "true";
           } catch (error) {
             // A browser or hosting restriction may block canvas access; the logo
