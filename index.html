@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050914" />
+  <meta name="description" content="Evan Tang — Bucknell University student, finance, writing, AI editorial work, and table tennis." />
+  <meta property="og:title" content="Evan Tang — Bucknell University" />
+  <meta property="og:description" content="Finance, ideas, writing, and the drive to build." />
   <title>Evan Tang — Bucknell University</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -854,9 +858,602 @@
         align-items: flex-start;
       }
     }
+
+
+    /* ================================================================
+       EVAN TANG — SIGNATURE EDITION
+       A cinematic, editorial layer on top of the original visual system.
+       ================================================================ */
+    :root {
+      --bg: #050914;
+      --bg-2: #091326;
+      --surface: rgba(10, 19, 39, 0.68);
+      --surface-hover: rgba(15, 29, 55, 0.88);
+      --border: rgba(198, 218, 255, 0.13);
+      --border-glow: rgba(255, 148, 66, 0.62);
+      --text: #f7f9ff;
+      --muted: #a5b2c8;
+      --radius: 26px;
+    }
+
+    html {
+      scroll-padding-top: 110px;
+      scrollbar-color: rgba(232, 119, 34, 0.65) #070d1c;
+    }
+
+    body {
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% -25%, rgba(18, 63, 111, 0.24), transparent 58%),
+        linear-gradient(180deg, #050914 0%, #070d1b 48%, #050914 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.17;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    ::selection {
+      color: #080d17;
+      background: #ffad70;
+    }
+
+    a { -webkit-tap-highlight-color: transparent; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--bucknell-orange-bright);
+      outline-offset: 4px;
+      border-radius: 10px;
+    }
+
+    .aurora { z-index: -4; }
+    .blob { filter: blur(135px); opacity: 0.32; }
+    .blob-1 { width: 680px; height: 680px; top: -240px; left: -220px; opacity: 0.26; }
+    .blob-2 { width: 760px; height: 760px; right: -250px; top: 5%; opacity: 0.30; }
+    .blob-3 { width: 620px; height: 620px; bottom: -260px; left: 22%; opacity: 0.18; }
+
+    .grid-bg {
+      background-size: 68px 68px;
+      background-image:
+        linear-gradient(rgba(179, 207, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(179, 207, 255, 0.035) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 90% 78% at 50% 8%, #000 22%, transparent 100%);
+    }
+
+    .cursor-glow {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(232, 119, 34, 0.13) 0%, rgba(56, 189, 248, 0.065) 32%, transparent 70%);
+      mix-blend-mode: screen;
+      z-index: 0;
+    }
+
+    .scroll-progress {
+      height: 3px;
+      background: linear-gradient(90deg, #e87722 0%, #ffb16c 38%, #58c9f4 72%, #e87722 100%);
+      background-size: 220% 100%;
+      animation: progressGlow 5s linear infinite;
+      box-shadow: 0 0 18px rgba(232, 119, 34, 0.58), 0 0 34px rgba(56, 189, 248, 0.18);
+    }
+
+    @keyframes progressGlow { to { background-position: 220% 0; } }
+
+    .nav-wrap {
+      top: 14px;
+      padding: 0 1.25rem;
+    }
+
+    nav {
+      position: relative;
+      max-width: 1180px;
+      padding: 0.68rem 1.35rem;
+      background: linear-gradient(115deg, rgba(8, 15, 30, 0.88), rgba(13, 24, 46, 0.76));
+      border: 1px solid rgba(190, 215, 255, 0.15);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
+    }
+
+    nav::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      pointer-events: none;
+      background: linear-gradient(110deg, rgba(255, 255, 255, 0.13), transparent 30%, rgba(232, 119, 34, 0.18) 72%, rgba(56, 189, 248, 0.13));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .nav-brand {
+      gap: 0.78rem;
+      letter-spacing: -0.035em;
+      font-size: 1.08rem;
+    }
+
+    .nav-logo {
+      height: 42px;
+      max-width: 72px;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.12)) drop-shadow(0 5px 13px rgba(0, 0, 0, 0.22));
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .nav-brand:hover .nav-logo {
+      transform: translateY(-1px) scale(1.07);
+      filter: drop-shadow(0 0 12px rgba(232, 119, 34, 0.42));
+    }
+
+    .nav-links { gap: 0.35rem; }
+    .nav-links a {
+      color: #b7c4d8;
+      padding: 0.52rem 0.95rem;
+      transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    }
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.075);
+      transform: translateY(-1px);
+    }
+    .nav-links a.nav-cta {
+      color: #140d08;
+      background: linear-gradient(120deg, #ffb16c, #e87722 58%, #cf6418);
+      box-shadow: 0 7px 24px rgba(232, 119, 34, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    }
+
+    .container { max-width: 1180px; }
+
+    .hero {
+      position: relative;
+      min-height: 650px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      padding: 7.5rem 0 5.2rem;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: min(68vw, 780px);
+      height: min(68vw, 780px);
+      top: -3rem;
+      right: -17rem;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(0, 80, 158, 0.17), rgba(232, 119, 34, 0.055) 42%, transparent 70%);
+      filter: blur(14px);
+    }
+
+    .bucknell-pill {
+      gap: 0.9rem;
+      padding: 0.58rem 1.15rem 0.58rem 0.72rem;
+      margin-bottom: 1.85rem;
+      background: linear-gradient(110deg, rgba(0, 56, 101, 0.48), rgba(10, 24, 45, 0.48));
+      border-color: rgba(255, 160, 91, 0.36);
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 28px rgba(232, 119, 34, 0.08);
+    }
+
+    .bucknell-pill img {
+      height: 38px;
+      max-width: 68px;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.12));
+    }
+
+    .bucknell-pill span {
+      font-size: 0.76rem;
+      color: #e7edf8;
+      letter-spacing: 0.075em;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(4rem, 8vw, 7.1rem);
+      line-height: 0.9;
+      letter-spacing: -0.075em;
+      margin-bottom: 1.65rem;
+      text-wrap: balance;
+    }
+
+    .name-gradient {
+      background: linear-gradient(105deg, #ffffff 4%, #f7e5d7 28%, #ff9b4d 54%, #65c8f0 86%, #ffffff 100%);
+      background-size: 240% auto;
+      filter: drop-shadow(0 9px 35px rgba(232, 119, 34, 0.13));
+      animation: shimmer 8s ease-in-out infinite alternate;
+    }
+
+    .type-line {
+      font-size: clamp(0.82rem, 1.5vw, 1.05rem);
+      letter-spacing: -0.025em;
+      color: #ffad70;
+      min-height: 2em;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-bio {
+      max-width: 590px;
+      color: #aab8ce;
+      font-size: clamp(1rem, 1.45vw, 1.12rem);
+      line-height: 1.85;
+      margin-bottom: 2.3rem;
+    }
+    .hero-bio strong { color: #f5f7fc; }
+
+    .cta-row { gap: 0.85rem; }
+    .btn {
+      border-radius: 14px;
+      padding: 0.9rem 1.4rem;
+      letter-spacing: -0.015em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+    .btn-primary {
+      background: linear-gradient(125deg, #ffb16c 0%, #ed842f 48%, #d9691d 100%);
+      box-shadow: 0 12px 34px rgba(232, 119, 34, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 18px 42px rgba(232, 119, 34, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: rgba(203, 221, 255, 0.16);
+      backdrop-filter: blur(16px);
+    }
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 173, 112, 0.5);
+    }
+
+    .portrait-wrap {
+      position: relative;
+      min-height: 480px;
+      align-items: center;
+      isolation: isolate;
+    }
+    .portrait-wrap::before,
+    .portrait-wrap::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(171, 204, 255, 0.13);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: rotate(-21deg);
+    }
+    .portrait-wrap::before {
+      width: 440px;
+      height: 540px;
+      box-shadow: 0 0 60px rgba(56, 189, 248, 0.06), inset 0 0 50px rgba(232, 119, 34, 0.035);
+    }
+    .portrait-wrap::after {
+      width: 500px;
+      height: 600px;
+      border-style: dashed;
+      border-color: rgba(232, 119, 34, 0.18);
+      animation: orbitDrift 36s linear infinite;
+    }
+    @keyframes orbitDrift { to { transform: rotate(339deg); } }
+
+    .portrait-card {
+      width: min(100%, 385px);
+      padding: 4px;
+      border-radius: 34px;
+      background: conic-gradient(from var(--angle, 0deg), #e87722, #ffe0c7 13%, #00509e 34%, #38bdf8 54%, #233c68 76%, #e87722);
+      box-shadow: 0 38px 100px rgba(0, 0, 0, 0.62), 0 0 85px rgba(232, 119, 34, 0.13), 0 0 110px rgba(56, 189, 248, 0.07);
+    }
+    .portrait-inner {
+      border-radius: 30px;
+      background: #070d19;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+    .portrait-inner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(5, 9, 20, 0.03) 38%, rgba(5, 9, 20, 0.35) 100%);
+    }
+    .portrait-inner img {
+      aspect-ratio: 0.88 / 1;
+      object-position: center 17%;
+      filter: saturate(0.92) contrast(1.04);
+    }
+    .portrait-hud {
+      z-index: 2;
+      left: 17px;
+      right: 17px;
+      bottom: 17px;
+      padding: 0.82rem 1rem;
+      border-radius: 15px;
+      background: rgba(4, 9, 19, 0.69);
+      border-color: rgba(255, 255, 255, 0.19);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px) saturate(145%);
+    }
+
+    .marquee-wrap {
+      border-color: rgba(186, 210, 255, 0.12);
+      background: linear-gradient(90deg, rgba(7, 13, 28, 0.46), rgba(14, 29, 54, 0.55), rgba(7, 13, 28, 0.46));
+      margin: 0.8rem 0 5rem;
+      padding: 1rem 0;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.025), 0 -1px 0 rgba(255, 255, 255, 0.025);
+    }
+    .marquee-track { animation-duration: 34s; color: #aab8ce; }
+    .marquee-track i { text-shadow: 0 0 15px rgba(255, 148, 66, 0.65); }
+
+    .spotlight {
+      background: linear-gradient(145deg, rgba(14, 25, 47, 0.78), rgba(8, 15, 30, 0.71));
+      border-color: rgba(190, 215, 255, 0.13);
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(19px) saturate(128%);
+      -webkit-backdrop-filter: blur(19px) saturate(128%);
+    }
+    .spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.055), transparent 24%, transparent 72%, rgba(56, 189, 248, 0.035));
+      opacity: 0.8;
+    }
+    .spotlight:hover {
+      border-color: rgba(255, 159, 91, 0.43);
+      transform: translateY(-7px);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.3), 0 0 32px rgba(232, 119, 34, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .stats {
+      gap: 1.2rem;
+      margin-bottom: 6rem;
+    }
+    .stat-card {
+      position: relative;
+      min-height: 168px;
+      padding: 1.8rem 1.55rem;
+      overflow: hidden;
+    }
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      right: -48px;
+      top: -56px;
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-radius: 50%;
+      box-shadow: 0 0 0 15px rgba(255, 255, 255, 0.018), 0 0 0 32px rgba(255, 255, 255, 0.012);
+    }
+    .stat-num {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(2.35rem, 4vw, 3rem);
+      margin-bottom: 0.5rem;
+      background: linear-gradient(125deg, #fff 10%, #ffd0ad 58%, #ff9849 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 4px 18px rgba(232, 119, 34, 0.12));
+    }
+    .stat-label { position: relative; z-index: 1; color: #aab8ce; }
+
+    .section-head { margin-bottom: 2.45rem; }
+    .section-kicker {
+      letter-spacing: 0.19em;
+      color: #ffad70;
+    }
+    h2 {
+      font-size: clamp(2.25rem, 4.1vw, 3.25rem);
+      letter-spacing: -0.055em;
+      line-height: 1.03;
+    }
+    .section-sub { line-height: 1.8; color: #aab8ce; }
+
+    .work-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 6rem;
+    }
+    .work-card {
+      min-height: 345px;
+      padding: 2rem 1.85rem;
+      border-radius: 25px;
+    }
+    .work-card:nth-child(2) { transform: translateY(15px); }
+    .work-card:nth-child(2):hover { transform: translateY(7px); }
+    .work-badge {
+      position: relative;
+      z-index: 1;
+      color: #8bdcff;
+      background: rgba(56, 189, 248, 0.085);
+      border-color: rgba(56, 189, 248, 0.24);
+      letter-spacing: 0.035em;
+      padding: 0.38rem 0.78rem;
+    }
+    .work-card h3 {
+      position: relative;
+      z-index: 1;
+      font-size: 1.48rem;
+      line-height: 1.2;
+      margin-bottom: 0.9rem;
+    }
+    .work-card p {
+      position: relative;
+      z-index: 1;
+      line-height: 1.8;
+      color: #a9b6cb;
+    }
+    .work-link {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      width: fit-content;
+      border-bottom: 1px solid rgba(255, 173, 112, 0.36);
+      padding-bottom: 0.2rem;
+    }
+
+    .bucknell-banner {
+      position: relative;
+      overflow: hidden;
+      padding: 2.65rem 2.8rem;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 12% 50%, rgba(232, 119, 34, 0.13), transparent 35%),
+        linear-gradient(115deg, rgba(0, 56, 101, 0.66), rgba(11, 20, 39, 0.84) 58%, rgba(15, 30, 53, 0.8));
+      margin-bottom: 5.5rem;
+    }
+    .bucknell-banner::before {
+      content: "";
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      right: -100px;
+      top: -225px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      box-shadow: 0 0 0 25px rgba(255, 255, 255, 0.018), 0 0 0 52px rgba(255, 255, 255, 0.012);
+    }
+    .bucknell-banner-left {
+      position: relative;
+      z-index: 1;
+      gap: 1.9rem;
+    }
+    .bucknell-crest {
+      height: 112px;
+      max-width: 170px;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.12)) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.24));
+    }
+    .bucknell-banner h3 {
+      font-size: clamp(1.3rem, 2vw, 1.7rem);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .bucknell-banner p { color: #bfccdf; line-height: 1.7; }
+    .bucknell-banner > .btn { position: relative; z-index: 1; white-space: nowrap; }
+
+    footer {
+      position: relative;
+      padding: 2.4rem 0 3.3rem;
+      border-color: rgba(190, 215, 255, 0.12);
+      color: #8798b2;
+    }
+    .footer-links a:hover { color: #ffad70; }
+
+    .back-to-top {
+      position: fixed;
+      z-index: 55;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(210, 225, 255, 0.18);
+      border-radius: 15px;
+      color: #fff;
+      background: rgba(9, 18, 35, 0.78);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      text-decoration: none;
+      font-size: 1.35rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+    }
+    .back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { border-color: rgba(255, 173, 112, 0.58); transform: translateY(-3px); }
+
+    .reveal {
+      transform: translateY(34px) scale(0.99);
+      transition: opacity 0.85s cubic-bezier(0.2, 0.75, 0.25, 1), transform 0.85s cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+    .reveal.visible { transform: translateY(0) scale(1); }
+
+    @media (max-width: 940px) {
+      .hero { min-height: auto; padding: 6rem 0 4rem; }
+      .portrait-wrap { min-height: 430px; justify-content: center; }
+      .portrait-card { width: min(100%, 365px); }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .work-card:nth-child(2) { transform: none; }
+      .work-card:nth-child(2):hover { transform: translateY(-7px); }
+      .nav-links { display: flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { white-space: nowrap; }
+    }
+
+    @media (max-width: 680px) {
+      .nav-wrap { top: 8px; padding: 0 0.7rem; }
+      nav { flex-wrap: wrap; gap: 0.25rem; padding: 0.6rem 0.9rem; border-radius: 22px; }
+      .nav-brand { font-size: 1rem; }
+      .nav-logo { height: 34px; max-width: 58px; }
+      .nav-links { width: 100%; justify-content: flex-start; margin: 0.15rem -0.25rem 0; padding: 0.1rem 0.2rem 0.15rem; }
+      .nav-links a { padding: 0.42rem 0.68rem; font-size: 0.78rem; }
+      .hero { padding: 5.1rem 0 3.2rem; gap: 2.2rem; }
+      h1 { font-size: clamp(3.65rem, 17vw, 5.4rem); }
+      .hero-bio { font-size: 1rem; }
+      .portrait-wrap { min-height: 390px; }
+      .portrait-wrap::before { width: 340px; height: 430px; }
+      .portrait-wrap::after { width: 370px; height: 460px; }
+      .portrait-card { max-width: 320px; }
+      .marquee-wrap { margin: 0.5rem 0 4rem; }
+      .stats { margin-bottom: 4.7rem; }
+      .work-grid { grid-template-columns: 1fr; margin-bottom: 4.7rem; }
+      .work-card { min-height: 285px; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .bucknell-banner { padding: 1.8rem; margin-bottom: 4rem; }
+      .bucknell-banner-left { flex-direction: row; align-items: center; gap: 1.2rem; }
+      .bucknell-crest { height: 82px; max-width: 110px; }
+      .bucknell-banner > .btn { align-self: flex-start; }
+      .back-to-top { right: 0.9rem; bottom: 0.9rem; }
+    }
+
+    @media (max-width: 420px) {
+      .container { padding: 0 1.1rem; }
+      .bucknell-pill { gap: 0.55rem; padding-right: 0.8rem; }
+      .bucknell-pill img { height: 32px; max-width: 54px; }
+      .bucknell-pill span { font-size: 0.66rem; }
+      .cta-row .btn { flex: 1 1 auto; justify-content: center; }
+      .bucknell-banner-left { align-items: flex-start; }
+      .bucknell-crest { height: 68px; max-width: 86px; }
+      .bucknell-banner h3 { font-size: 1.18rem; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (pointer: coarse) {
+      .cursor-glow { display: none; }
+      .portrait-card { transition: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .cursor-glow { display: none; }
+    }
+
   </style>
 </head>
-<body>
+<body id="top">
   <!-- Cinematic Preloader -->
   <div id="preloader">
     <div class="loader-name">EVAN TANG</div>
@@ -874,13 +1471,14 @@
   <div class="grid-bg"></div>
   <canvas id="starCanvas"></canvas>
   <div class="cursor-glow" id="cursorGlow"></div>
-  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top">↑</a>
 
   <!-- Floating Navbar -->
   <div class="nav-wrap">
-    <nav>
+    <nav aria-label="Main navigation">
       <a href="#" class="nav-brand">
-        <img src="bucknell.png" alt="Bucknell University Bison logo" class="nav-logo" />
+        <img src="bucknell.png" alt="Bucknell University Bison logo" class="nav-logo" crossorigin="anonymous" />
         <span>Evan Tang</span>
       </a>
       <div class="nav-links">
@@ -898,7 +1496,7 @@
     <section class="hero">
       <div class="reveal">
         <div class="bucknell-pill">
-          <img src="bucknell.png" alt="Bucknell University Bison logo" />
+          <img src="bucknell.png" alt="Bucknell University Bison logo" crossorigin="anonymous" />
           <span>Bucknell University · Class of 2030</span>
         </div>
 
@@ -915,7 +1513,7 @@
         <p class="hero-bio">
           Student at Bucknell University's <strong>Freeman College of Management</strong>.
           Editor for <strong>AI Advances</strong> on Medium, author of <strong><em>From Blade to Brain</em></strong>,
-          and co-founder of <strong>Thrive2Gethr Chapter</strong>.
+          and co-founder of <strong>Thrive2Gethr</strong>.
         </p>
 
         <div class="cta-row">
@@ -926,7 +1524,7 @@
         </div>
       </div>
 
-      <div class="portrait-wrap reveal">
+      <div class="portrait-wrap reveal" aria-label="Portrait of Evan Tang">
         <div class="portrait-card" id="portraitCard">
           <div class="portrait-inner">
             <img src="evjt.png" alt="Portrait of Evan Tang in a dark suit and tie" />
@@ -984,7 +1582,7 @@
     <section id="writing" class="reveal">
       <div class="section-head">
         <div>
-          <div class="section-kicker">Selected Work</div>
+          <div class="section-kicker">01 / Selected Work</div>
           <h2>Ideas put on paper</h2>
         </div>
         <p class="section-sub">
@@ -1040,7 +1638,7 @@
     <!-- Bucknell Banner -->
     <section class="spotlight bucknell-banner reveal">
       <div class="bucknell-banner-left">
-        <img src="bucknell.png" alt="Bucknell University Bison logo" class="bucknell-crest" />
+        <img src="bucknell.png" alt="Bucknell University Bison logo" class="bucknell-crest" crossorigin="anonymous" />
         <div>
           <h3>Bucknell University · Freeman College of Management</h3>
           <p>Lewisburg, PA &nbsp;·&nbsp; Class of 2030 &nbsp;·&nbsp; B.S.B.A. in Finance</p>
@@ -1225,8 +1823,101 @@
     }
 
     initCanvas();
-    draw();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) draw();
     window.addEventListener("resize", initCanvas);
+
+
+    // Blend the near-white background of the local Bucknell logo into the page.
+    // This is done on a canvas so the original bucknell.png file stays untouched.
+    function blendBucknellLogoBackgrounds() {
+      document.querySelectorAll(".nav-logo, .bucknell-pill img, .bucknell-crest").forEach((img) => {
+        const processLogo = () => {
+          if (img.dataset.backgroundBlended === "true" || !img.naturalWidth || !img.naturalHeight) return;
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            const context = canvas.getContext("2d", { willReadFrequently: true });
+            if (!context) return;
+            context.drawImage(img, 0, 0);
+            const image = context.getImageData(0, 0, canvas.width, canvas.height);
+            const pixels = image.data;
+            const width = canvas.width;
+            const height = canvas.height;
+            const total = width * height;
+            const visited = new Uint8Array(total);
+            const queue = new Int32Array(total);
+            let head = 0;
+            let tail = 0;
+
+            const isBackground = (index) => {
+              const offset = index * 4;
+              const r = pixels[offset], g = pixels[offset + 1], b = pixels[offset + 2];
+              const brightness = (r + g + b) / 3;
+              const spread = Math.max(r, g, b) - Math.min(r, g, b);
+              return pixels[offset + 3] > 0 && brightness > 218 && spread < 34;
+            };
+
+            const enqueue = (index) => {
+              if (!visited[index] && isBackground(index)) {
+                visited[index] = 1;
+                queue[tail++] = index;
+              }
+            };
+
+            // Only remove pale pixels connected to the image edges. This protects
+            // white details enclosed inside the actual mark as much as possible.
+            for (let x = 0; x < width; x++) {
+              enqueue(x);
+              enqueue((height - 1) * width + x);
+            }
+            for (let y = 0; y < height; y++) {
+              enqueue(y * width);
+              enqueue(y * width + width - 1);
+            }
+
+            while (head < tail) {
+              const index = queue[head++];
+              const x = index % width;
+              const y = Math.floor(index / width);
+              if (x > 0) enqueue(index - 1);
+              if (x < width - 1) enqueue(index + 1);
+              if (y > 0) enqueue(index - width);
+              if (y < height - 1) enqueue(index + width);
+            }
+
+            for (let i = 0; i < total; i++) {
+              if (!visited[i]) continue;
+              const offset = i * 4;
+              const brightness = (pixels[offset] + pixels[offset + 1] + pixels[offset + 2]) / 3;
+              const keep = Math.max(0, Math.min(1, (246 - brightness) / 22));
+              pixels[offset + 3] = Math.round(pixels[offset + 3] * keep);
+            }
+
+            context.putImageData(image, 0, 0);
+            img.src = canvas.toDataURL("image/png");
+            img.dataset.backgroundBlended = "true";
+          } catch (error) {
+            // A browser or hosting restriction may block canvas access; the logo
+            // remains visible with its CSS glass treatment as a graceful fallback.
+            img.dataset.backgroundBlended = "fallback";
+          }
+        };
+
+        if (img.complete) processLogo();
+        else img.addEventListener("load", processLogo, { once: true });
+      });
+    }
+
+    blendBucknellLogoBackgrounds();
+
+    // Reveal the back-to-top control only after the visitor starts exploring.
+    const backToTop = document.querySelector(".back-to-top");
+    const updateBackToTop = () => {
+      if (backToTop) backToTop.classList.toggle("show", window.scrollY > 620);
+    };
+    updateBackToTop();
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
   </script>
 </body>
 </html>
