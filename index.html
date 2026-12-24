@@ -231,9 +231,13 @@
     }
 
     .nav-logo {
-      width: 28px;
       height: 28px;
+      width: auto;
+      object-fit: contain;
       flex-shrink: 0;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 2px 5px;
     }
 
     .nav-links {
@@ -298,6 +302,15 @@
       box-shadow: 0 0 28px rgba(232, 119, 34, 0.16);
       margin-bottom: 1.6rem;
       backdrop-filter: blur(10px);
+    }
+
+    .bucknell-pill img {
+      height: 24px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 2px 5px;
     }
 
     .bucknell-pill span {
@@ -726,9 +739,14 @@
     }
 
     .bucknell-crest {
-      width: 68px;
-      height: 68px;
+      height: 76px;
+      width: auto;
+      max-width: 120px;
+      object-fit: contain;
       flex-shrink: 0;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 8px 12px;
       filter: drop-shadow(0 0 18px rgba(232, 119, 34, 0.35));
     }
 
@@ -862,12 +880,7 @@
   <div class="nav-wrap">
     <nav>
       <a href="#" class="nav-brand">
-        <!-- Inline Bucknell-style B Shield SVG -->
-        <svg class="nav-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bucknell University Emblem">
-          <path d="M24 3L6 10.5V22.5C6 33.8 13.7 42.6 24 45C34.3 42.6 42 33.8 42 22.5V10.5L24 3Z" fill="#003865" stroke="#E87722" stroke-width="2.5"/>
-          <path d="M24 7L10 12.8V22.2C10 31.1 16 38.2 24 40.3C32 38.2 38 31.1 38 22.2V12.8L24 7Z" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-          <text x="24" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="22">B</text>
-        </svg>
+        <img src="bucknell.png" alt="Bucknell University Bison logo" class="nav-logo" />
         <span>Evan Tang</span>
       </a>
       <div class="nav-links">
@@ -885,10 +898,7 @@
     <section class="hero">
       <div class="reveal">
         <div class="bucknell-pill">
-          <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M24 3L6 10.5V22.5C6 33.8 13.7 42.6 24 45C34.3 42.6 42 33.8 42 22.5V10.5L24 3Z" fill="#003865" stroke="#E87722" stroke-width="3"/>
-            <text x="24" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="22">B</text>
-          </svg>
+          <img src="bucknell.png" alt="Bucknell University Bison logo" />
           <span>Bucknell University · Class of 2030</span>
         </div>
 
@@ -1030,11 +1040,7 @@
     <!-- Bucknell Banner -->
     <section class="spotlight bucknell-banner reveal">
       <div class="bucknell-banner-left">
-        <svg class="bucknell-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bucknell University Crest">
-          <path d="M32 4L8 14V30C8 45.2 18.2 57 32 60C45.8 57 56 45.2 56 30V14L32 4Z" fill="#003865" stroke="#E87722" stroke-width="3"/>
-          <path d="M32 10L14 17.5V29.5C14 41.2 21.8 50.5 32 53.2C42.2 50.5 50 41.2 50 29.5V17.5L32 10Z" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
-          <text x="32" y="40" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="28">B</text>
-        </svg>
+        <img src="bucknell.png" alt="Bucknell University Bison logo" class="bucknell-crest" />
         <div>
           <h3>Bucknell University · Freeman College of Management</h3>
           <p>Lewisburg, PA &nbsp;·&nbsp; Class of 2030 &nbsp;·&nbsp; B.S.B.A. in Finance</p>
@@ -1083,8 +1089,7 @@
     const phrases = [
       "Bucknell University · Class of 2030",
       "Editor, AI Advances on Medium",
-      "Author of From Blade to Brain",
-      "Co-Founder, Thrive2Gethr"
+      "Author of From Blade to Brain"
     ];
     const typeTarget = document.getElementById("typeTarget");
     let pIdx = 0, cIdx = 0, deleting = false;
