@@ -8,6 +8,8 @@
   <meta property="og:title" content="Evan Tang — Bucknell University" />
   <meta property="og:description" content="Finance, ideas, writing, and the drive to build." />
   <title>Evan Tang — Bucknell University</title>
+  <link rel="icon" type="image/png" href="bucknell.png" />
+  <link rel="apple-touch-icon" href="bucknell.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -1483,6 +1485,125 @@
       }
       .reveal { opacity: 1; transform: none; }
       .cursor-glow { display: none; }
+    }
+
+    /* Final mobile pass: compact navigation, comfortable spacing, and no clipped content. */
+    html { scroll-padding-top: 124px; }
+    section[id] { scroll-margin-top: 124px; }
+    img { max-width: 100%; }
+
+    @media (max-width: 680px) {
+      .nav-wrap { top: 7px; padding: 0 0.6rem; }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.18rem 0.45rem;
+        padding: 0.52rem 0.72rem 0.42rem;
+        border-radius: 20px;
+      }
+      .nav-brand { flex: 0 0 auto; font-size: 0.98rem; }
+      .nav-logo { height: 32px; max-width: 54px; }
+      .nav-links {
+        display: flex;
+        flex: 1 1 100%;
+        width: 100%;
+        min-width: 0;
+        justify-content: space-between;
+        gap: 0.08rem;
+        margin: 0.12rem 0 0;
+        padding: 0.06rem 0 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a {
+        flex: 0 0 auto;
+        padding: 0.4rem 0.48rem;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.73rem;
+      }
+      .nav-links a.nav-cta { margin-left: 0.08rem; }
+
+      .container { width: 100%; padding-left: 1.1rem; padding-right: 1.1rem; }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: auto;
+        padding: 4.6rem 0 2.8rem;
+        gap: 1.7rem;
+      }
+      .hero > .reveal { min-width: 0; }
+      .hero h1 {
+        max-width: 100%;
+        font-size: clamp(3.05rem, 14.5vw, 5rem);
+        line-height: 1.12;
+        letter-spacing: -0.075em;
+        overflow: visible;
+      }
+      h1 .name-gradient { line-height: 1.12; padding-bottom: 0.16em; }
+      .bucknell-pill { max-width: 100%; gap: 0.65rem; margin-bottom: 1.45rem; }
+      .bucknell-pill span { font-size: clamp(0.61rem, 2.5vw, 0.76rem); }
+      .type-line { flex-wrap: wrap; min-height: 2.4em; font-size: 0.83rem; }
+      .hero-bio { max-width: none; font-size: 0.98rem; line-height: 1.75; margin-bottom: 1.65rem; }
+      .cta-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+      .cta-row .btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        justify-content: center;
+        padding: 0.72rem 0.58rem;
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+      .portrait-wrap { min-height: 0; padding: 0.6rem 0 1.1rem; }
+      .portrait-wrap::before { width: min(84vw, 340px); height: min(104vw, 430px); }
+      .portrait-wrap::after { width: min(92vw, 370px); height: min(112vw, 460px); }
+      .portrait-card { width: min(84vw, 340px); max-width: 100%; }
+
+      .marquee-wrap { margin: 0.4rem 0 3.8rem; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 4.2rem; }
+      .stat-card { min-height: 145px; padding: 1.3rem 1.05rem; }
+      .stat-num { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+      .stat-label { font-size: 0.78rem; }
+      .section-head { gap: 0.7rem; margin-bottom: 1.6rem; }
+      h2 { font-size: clamp(2rem, 9vw, 2.8rem); }
+      .section-sub { font-size: 0.9rem; }
+      .work-grid { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; margin-bottom: 4.2rem; }
+      .work-card { min-height: 0; padding: 1.55rem; }
+      .bucknell-banner { padding: 1.45rem; gap: 1.3rem; margin-bottom: 3.8rem; }
+      .bucknell-banner-left { align-items: center; gap: 0.9rem; }
+      .bucknell-crest { height: 70px; max-width: 82px; }
+      .bucknell-banner h3 { font-size: 1.12rem; }
+      .bucknell-banner p { font-size: 0.84rem; }
+      .bucknell-banner > .btn { align-self: stretch; justify-content: center; }
+      footer { align-items: flex-start; flex-direction: column; gap: 1.1rem; }
+      .footer-links { gap: 0.8rem 1rem; }
+      .back-to-top { right: 0.75rem; bottom: 0.75rem; width: 42px; height: 42px; }
+    }
+
+    @media (max-width: 380px) {
+      .container { padding-left: 0.9rem; padding-right: 0.9rem; }
+      .nav-wrap { padding: 0 0.45rem; }
+      nav { padding-left: 0.58rem; padding-right: 0.58rem; }
+      .nav-links a { padding-left: 0.38rem; padding-right: 0.38rem; font-size: 0.69rem; }
+      .hero h1 { font-size: clamp(2.8rem, 13.8vw, 3.25rem); }
+      .bucknell-pill { gap: 0.45rem; padding-left: 0.55rem; padding-right: 0.65rem; }
+      .bucknell-pill img { height: 29px; max-width: 48px; }
+      .bucknell-pill span { font-size: 0.59rem; letter-spacing: 0.035em; }
+      .stats { grid-template-columns: minmax(0, 1fr); }
+      .stat-card { min-height: 0; }
+      .bucknell-banner-left { align-items: flex-start; }
+      .bucknell-crest { height: 58px; max-width: 68px; }
+    }
+
+    @media (hover: none) {
+      .spotlight:hover { transform: none; }
+      .nav-links a:hover { transform: none; }
     }
 
   </style>
