@@ -1,0 +1,97 @@
+<style>
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .profile-photo {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+  }
+
+  @media (max-width: 768px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .profile-photo {
+      width: 160px;
+      height: 160px;
+    }
+  }
+</style>
+
+<!-- Hero section with your photo -->
+<section class="hero-grid">
+  <div>
+    <p>Bucknell University · Class of 2030 · Mechanicsburg, PA</p>
+    <h1>Finance, writing, and competitive sport.</h1>
+    <p>
+      I'm Evan Tang, a Finance major at Bucknell University's Freeman College of Management.
+      I edit AI submissions for <em>AI Advances</em> on Medium, write about how technology shapes
+      human performance, and authored <em>From Blade to Brain</em>.
+    </p>
+    <div class="cta-links">
+      <a href="resume.pdf" target="_blank" rel="noopener noreferrer">View Resume PDF</a>
+      <a href="https://www.linkedin.com/in/evanjtang/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://medium.com/@evanjtang" target="_blank" rel="noopener noreferrer">Medium</a>
+      <a href="mailto:ejt012@bucknell.edu">Email</a>
+    </div>
+  </div>
+
+  <img
+    src="evjt.png"
+    alt="Portrait of Evan Tang in a dark suit and tie"
+    class="profile-photo"
+  />
+</section>
+
+<!-- Stats row -->
+<section class="stats">
+  <div><strong>3.92 / 4.00</strong> Cumulative GPA, B.S.B.A. in Finance</div>
+  <div><strong>#5 Amazon</strong> Peak Table Tennis rank (#200 Psychology)</div>
+  <div><strong>700 Followers</strong> Medium audience &amp; 1K+ likes on debut essay</div>
+  <div><strong>40+ Members</strong> Co-founded Thrive2Gethr local food chapter</div>
+</section>
+
+<!-- Ideas put on paper -->
+<section>
+  <h2>Ideas put on paper</h2>
+  <p>Published book, editorial work, and essays on AI and competitive table tennis.</p>
+
+  <article>
+    <p>Book · 2025</p>
+    <h3>From Blade to Brain</h3>
+    <p>
+      <em>The Modern Table Tennis Intelligence</em> — explores table tennis as science,
+      psychology lab, and art. Peaked at #5 in Table Tennis and #200 in Psychology on Amazon.
+    </p>
+    <a href="https://medium.com/@evanjtang/books" target="_blank" rel="noopener noreferrer">Featured on Medium →</a>
+  </article>
+
+  <article>
+    <p>Essay · AI Advances</p>
+    <h3>Advances of AI in Table Tennis Training</h3>
+    <p>
+      Published November 28, 2025 in <em>AI Advances</em>, examining how AI training tools
+      are changing preparation at the top of the sport. Over 1,000 likes.
+    </p>
+    <a href="https://ai.gopubby.com/advances-of-ai-in-table-tennis-training-bc2b44657544" target="_blank" rel="noopener noreferrer">Read on Medium →</a>
+  </article>
+
+  <article>
+    <p>Editorial · Jun 2023 – Present</p>
+    <h3>Editor, AI Advances</h3>
+    <p>
+      Evaluate incoming article submissions for the <em>AI Advances</em> publication on
+      Medium to maintain high-quality editorial standards.
+    </p>
+    <a href="https://ai.gopubby.com/about" target="_blank" rel="noopener noreferrer">Visit Publication Profile →</a>
+  </article>
+</section>
